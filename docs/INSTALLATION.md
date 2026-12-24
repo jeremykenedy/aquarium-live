@@ -13,7 +13,7 @@ Aquarium Live is installed with `adb` from a computer on the same network as the
 
 ## What you need
 
-- A Fire TV, Android TV or Google TV on Android 5.1 (API 22) or newer, with OpenGL ES 2.0.
+- A Fire TV, Android TV or Google TV on Android 5.1 (API 22) or newer, with H.264 playback at 1080p and OpenGL ES 2.0.
 - A computer with [adb](https://developer.android.com/tools/adb) (Android SDK Platform Tools).
 - The TV and the computer on the same network.
 
@@ -93,7 +93,7 @@ Download the new release, check its checksum, then install over the old one:
 adb install -r aquarium-live.apk
 ```
 
-Your settings are kept, and settings added in the new version start at their defaults. The first start after an update repaints the art, because the saved art is tied to the installed version, so it takes a few seconds longer than usual.
+Your settings are kept, and settings added in the new version start at their defaults. Filmed reef is on by default. Turn it off to use the original tank. The first simulation start after an update repaints the art, because the saved art is tied to the installed version, so it takes a few seconds longer than usual.
 
 ## Uninstalling
 
@@ -111,3 +111,11 @@ If you did not note it, these are the stock values on the devices this was teste
 | Fire TV | `com.amazon.ftv.screensaver/.app.services.ScreensaverService` |
 | Google TV 14 emulator | `com.google.android.apps.tv.dreamx/.service.Backdrop` |
 | Android TV 12 emulator | `com.google.android.backdrop/.Backdrop` |
+
+## Integrations
+
+| With | How |
+|------|-----|
+| Android's screensaver | Aquarium Live is a standard Android screensaver (`DreamService`). Only the system can start it. `res/xml/dream.xml` points the system's screensaver settings at Aquarium Live's settings screen. |
+| The TV home screen | A TV launcher entry with its own banner, so **Aquarium Live** appears with the other apps and opens the settings. |
+| GitHub releases | Every release has the signed APK and its SHA-256 checksum, so a download can be checked before it is installed. |

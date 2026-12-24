@@ -111,3 +111,44 @@ So **Automatic** draws at the size the TV gives the app's window. The fixed choi
 - Settings and the art cache stay on the TV, and backup is turned off (`android:allowBackup="false"`).
 - A network security policy (`res/xml/network_security_config.xml`) refuses cleartext traffic and trusts only the system's certificates, so even if network code were ever added it could not talk to a server in the clear or through a user-installed certificate.
 - Settings and preview accept launches from other apps. Both ignore all intent data. The screensaver service is not exported and is protected by `BIND_DREAM_SERVICE`, so only Android's system can start it. This was checked on the Fire TV, the Google TV 14 and Android TV 12 emulators and Android 5.1.
+
+## File tree
+
+```text
+aquarium-live/
+├── AndroidManifest.xml            # The app, its screensaver and its settings screen; no permissions
+├── build.sh                       # Builds and signs the APK with the SDK build tools (no Gradle)
+├── test.sh                        # Runs the plain-JVM tests
+├── coverage.sh                    # Runs the tests under JaCoCo
+├── src/com/jeremykenedy/aquariumlive/
+│   ├── AquariumDream.java         # The screensaver Android starts when the TV is idle
+│   ├── SettingsActivity.java      # The settings screen and launcher entry
+│   ├── PreviewActivity.java       # Full-screen preview from the settings screen
+│   ├── AquariumView.java          # Hosts the renderer and the clock
+│   ├── ReefView.java             # Plays the local reef film
+│   ├── AquariumRenderer.java      # Draws the simulated tank
+│   ├── Gl.java                    # Shader, mesh and texture helpers
+│   ├── FishArt.java               # Paints the fish
+│   ├── CreatureArt.java           # Paints sharks, whales, rays, turtles, octopuses, jellyfish and more
+│   ├── PlantArt.java              # Paints plants, corals, kelp, rocks and wood
+│   ├── ArtStyle.java              # Gives painted art the chosen look
+│   ├── Textures.java              # Sand, bubbles and light patterns
+│   ├── Config.java                # Reads the settings, including Random and Surprise me
+│   ├── Species.java               # Every fish and creature and where it lives
+│   ├── Sim.java                   # Movement, schools, sea life, bubbles and plant layout
+│   ├── FramePacer.java            # Automatic 60 or 30 frames a second
+│   ├── ArtCache.java              # Clears saved art from older installs
+│   └── Tone.java                  # Colour maths for the stylised looks
+├── test/com/jeremykenedy/aquariumlive/
+│   └── SimTest.java               # The plain-JVM tests
+├── res/
+│   ├── xml/settings.xml           # The settings screen
+│   ├── xml/dream.xml              # Links the screensaver to its settings screen
+│   ├── xml/network_security_config.xml
+│   ├── values/                    # Strings and the choices for each setting
+│   └── drawable/                  # App icon and TV banner (vector)
+├── scripts/                       # Style, documentation and security checks used by CI
+├── docs/                          # The guides listed under Documentation, and the screenshots
+├── art/                           # README banners
+└── .github/                       # Workflows, issue templates, Dependabot and funding
+```

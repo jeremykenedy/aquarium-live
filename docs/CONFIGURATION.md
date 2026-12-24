@@ -52,7 +52,7 @@ Brightness, Resolution, Frame rate and Show the time are never randomized, so th
 
 | Setting | Choices | Default | Notes |
 |---------|---------|---------|-------|
-| Scene | Open ocean, Coral reef, Kelp forest, Fish tank, Random | Coral reef | Each scene has its own fish and sea life; see the scene table in the [README](../README.md#scenes). |
+| Scene | Open ocean, Coral reef, Kelp forest, Fish tank, Random | Coral reef | Each scene has its own fish and sea life; see the scene table in the [scene guide](#scenes). |
 | Style | Realistic, Animated, Cartoon, 3D movie, Hand-painted classic, Retro screensaver, Random | Realistic | How everything is drawn. Retro has no haze, light shafts or rippling light, so Sunlight shimmer does nothing there; with Resolution on Automatic it draws at 540 lines with hard pixel edges. |
 | Day or night | Day (bright), Evening (warm), Night (dim), Follow the clock, Random | Day (bright) | Follow the clock: day from 8:00 to 17:00, fading to evening by 19:00 and to night by 21:00, night until 6:00, then back to day by 8:00. The light is checked every 30 seconds. |
 | Plants and coral | Sparse, Normal, Lush, Random | Normal | How much grows on the floor. |
@@ -98,6 +98,34 @@ Whales do not stay: one swims through every so often, far in the background, the
 | Resolution | Automatic (recommended), 4K (2160p), 1440p, 1080p | Automatic | Automatic draws at the size the TV gives the app. A fixed choice draws at that height, capped at the screen's own height. See [Architecture](ARCHITECTURE.md#resolution). |
 | Frame rate | Automatic (recommended), 60, 30 | Automatic | Automatic starts at 60 frames a second and switches to a steady 30 if the TV cannot keep up. |
 | Show the time | On, Off | Off | A small clock that fades to a new spot every 45 seconds, so it never sits in one place. |
+
+## Scenes
+
+The following scenes, looks and lighting options apply when **Filmed reef** is off.
+
+| Scene | Fish | Sea life |
+|-------|------|----------|
+| Open ocean | Yellowfin tuna, barracuda, schools of sardines | Reef sharks, hammerheads, humpback whales, dolphins, manta rays, sea turtles, jellyfish, crabs, starfish |
+| Coral reef | Clownfish, blue tangs, yellow tangs, royal grammas, Moorish idols, schools of chromis | Reef sharks, manta rays, sea turtles, octopuses, jellyfish, seahorses, crabs, starfish |
+| Kelp forest | Garibaldi, kelp bass, schools of sardines | Leopard sharks, humpback whales, octopuses, jellyfish, seahorses, crabs, starfish |
+| Fish tank | Angelfish, discus, bettas, dwarf gouramis, schools of neon tetras and rummy-nose tetras | None. It is a home aquarium. |
+
+Whales don't stay: one swims through every so often, far in the background, then leaves.
+
+## Looks
+
+| Look | What it does |
+|------|--------------|
+| Realistic | Soft shading, fine scales and fin rays, slightly muted colour. The default. |
+| Animated | Brighter colour, big expressive eyes, no fine detail. |
+| Cartoon | Bold ink outlines, flat bands of colour, big friendly eyes. |
+| 3D movie | Glossy highlights, rim light, large glossy eyes, saturated colour. |
+| Hand-painted classic | Thin painted outlines, soft cel shading, a teal painted sea. |
+| Retro screensaver | Chunky low-resolution pixels, a limited palette and a deep blue sea, like an old desktop screensaver. |
+
+## Day and night
+
+**Day or night** sets how bright the water is. Day is bright, Evening is warm, and Night is a dim moonlit blue that is easy on the eyes in a dark room. Follow the clock moves between them through the day: full daylight from 8:00 to 17:00, fading to evening by 19:00 and to night by 21:00, night until 6:00, then brightening back to day by 8:00. Sunlight shimmer fades to moonlight as it gets darker. **Brightness** dims everything further.
 
 ## Recipes
 

@@ -28,42 +28,21 @@
 ## Table of Contents
 
 - [Features](#features)
-- [What it does](#what-it-does)
 - [Screenshots](#screenshots)
-- [Scenes](#scenes)
-- [Looks](#looks)
-- [Day and night](#day-and-night)
-- [Platform support](#platform-support)
 - [Requirements](#requirements)
-- [Integrations](#integrations)
 - [Installation](#installation)
-- [Setting it as the screensaver](#setting-it-as-the-screensaver)
-- [Upgrading](#upgrading)
-- [Configuration](#configuration)
-- [Uninstalling](#uninstalling)
-- [Privacy](#privacy)
-- [Troubleshooting](#troubleshooting)
-- [How it works](#how-it-works)
-- [File tree](#file-tree)
-- [Building from source](#building-from-source)
-- [Testing](#testing)
-- [Continuous integration](#continuous-integration)
+- [Platform support](#platform-support)
 - [Documentation](#documentation)
-- [Changelog](#changelog)
 - [License](#license)
 
 ## Features
 
-- Watch four underwater scenes in a continuous 61-second loop at 1080p and 24 frames per second.
-- Start with clownfish, bannerfish, a porcupinefish or a yellowbar angelfish. Choose **Random** for a different starting point each time.
-- Dim the picture or add a clock that changes position. The clock is off by default.
-- Play the entire film offline. The app needs no permissions and has no ads or tracking.
-
-## What it does
-
-When the TV goes idle, Android starts the aquarium. Press a remote button to wake the TV. Open **Aquarium Live** and select **Preview** to try your settings without changing the TV's active screensaver.
-
-**Filmed reef** is on by default, including after an upgrade. Turn it off to use the original simulated tank with its saved settings.
+| Feature | What it does | Guide |
+| --- | --- | --- |
+| Filmed reef | Plays a silent 61-second loop at 1080p and 24 frames per second, entirely offline. | [Footage](docs/FOOTAGE.md) |
+| Opening shot | Start with clownfish, bannerfish, a porcupinefish or a yellowbar angelfish, or choose Random. | [Playback](docs/CONFIGURATION.md#filmed-reef) |
+| Display | Dim the picture or turn on a moving clock. | [Display](docs/CONFIGURATION.md#display) |
+| Simulated tank | Turn off Filmed reef to use the original tank with your saved settings. | [Scenes](docs/CONFIGURATION.md#scenes) |
 
 ## Screenshots
 
@@ -75,266 +54,30 @@ When the TV goes idle, Android starts the aquarium. Press a remote button to wak
   </tr>
 </table>
 
-[Watch the full loop](res/raw/reef.mp4) or see the [footage credits](docs/FOOTAGE.md). The clock and settings captures are from the Google TV emulator.
-
-## Scenes
-
-The following scenes, looks and lighting options apply when **Filmed reef** is off.
-
-| Scene | Fish | Sea life |
-|-------|------|----------|
-| Open ocean | Yellowfin tuna, barracuda, schools of sardines | Reef sharks, hammerheads, humpback whales, dolphins, manta rays, sea turtles, jellyfish, crabs, starfish |
-| Coral reef | Clownfish, blue tangs, yellow tangs, royal grammas, Moorish idols, schools of chromis | Reef sharks, manta rays, sea turtles, octopuses, jellyfish, seahorses, crabs, starfish |
-| Kelp forest | Garibaldi, kelp bass, schools of sardines | Leopard sharks, humpback whales, octopuses, jellyfish, seahorses, crabs, starfish |
-| Fish tank | Angelfish, discus, bettas, dwarf gouramis, schools of neon tetras and rummy-nose tetras | None. It is a home aquarium. |
-
-Whales don't stay: one swims through every so often, far in the background, then leaves.
-
-## Looks
-
-| Look | What it does |
-|------|--------------|
-| Realistic | Soft shading, fine scales and fin rays, slightly muted colour. The default. |
-| Animated | Brighter colour, big expressive eyes, no fine detail. |
-| Cartoon | Bold ink outlines, flat bands of colour, big friendly eyes. |
-| 3D movie | Glossy highlights, rim light, large glossy eyes, saturated colour. |
-| Hand-painted classic | Thin painted outlines, soft cel shading, a teal painted sea. |
-| Retro screensaver | Chunky low-resolution pixels, a limited palette and a deep blue sea, like an old desktop screensaver. |
-
-## Day and night
-
-**Day or night** sets how bright the water is. Day is bright, Evening is warm, and Night is a dim moonlit blue that is easy on the eyes in a dark room. Follow the clock moves between them through the day: full daylight from 8:00 to 17:00, fading to evening by 19:00 and to night by 21:00, night until 6:00, then brightening back to day by 8:00. Sunlight shimmer fades to moonlight as it gets darker. **Brightness** dims everything further.
-
-## Platform support
-
-The filmed reef has been checked on Fire OS 7 and 8 TVs and a Google TV 14 emulator. The table below covers the original simulation. One APK supports both modes. It uses only the Android framework, so it needs nothing from Amazon or Google.
-
-| Platform | Supported | Tested on | Checked |
-|----------|-----------|-----------|---------|
-| Fire TV | Yes | Fire TV Edition TV (AFTDEC012E), Android 11 (API 30) | Settings, preview, every scene and look, the real screensaver started and woken from the remote |
-| Google TV | Yes | Google TV emulator, Android 14 (API 34) | Install, launcher entry, settings with the remote, Surprise me and Random, mixed schools, preview, screensaver started on its own after the idle timeout |
-| Android TV | Yes | Android TV emulator, Android 12 (API 31) | Install, launcher entry, screensaver started on its own after the idle timeout |
-| Older Android | Android 5.1 (API 22) and newer | Android emulator, 5.1.1 (API 22) | Install, settings, preview at a fixed 1080p resolution, screensaver started |
-
-Physical Android TV and Google TV devices have not been tested yet.
+[Download the full loop](https://raw.githubusercontent.com/jeremykenedy/aquarium-live/main/res/raw/reef.mp4) or see the [footage credits](docs/FOOTAGE.md). The clock and settings captures are from the Google TV emulator.
 
 ## Requirements
 
-**On the TV**
-
-- Fire TV, Android TV or Google TV running Android 5.1 (API 22) or newer, with H.264 playback at 1080p for the film and OpenGL ES 2.0 for the simulation.
-- ADB debugging turned on in the developer options. For a Fire TV, the steps with screenshots are in [Putting your Fire TV in developer mode](https://github.com/jeremykenedy/amazon-fire-tv-fixes#putting-your-fire-tv-in-developer-mode).
-
-**On your computer**
-
-- [adb](https://developer.android.com/tools/adb), on the same network as the TV.
-- To build from source: a JDK (CI uses 17 and 21) and the Android SDK build tools. See [Building](docs/BUILDING.md).
-
-**Required packages**
-
-None. The app has no third-party libraries: it is built from this repository's source and the Android framework only, and the build needs no Gradle and downloads nothing.
-
-## Integrations
-
-| With | How |
-|------|-----|
-| Android's screensaver | Aquarium Live is a standard Android screensaver (`DreamService`). Only the system can start it. `res/xml/dream.xml` points the system's screensaver settings at Aquarium Live's settings screen. |
-| The TV home screen | A TV launcher entry with its own banner, so **Aquarium Live** appears with the other apps and opens the settings. |
-| GitHub releases | Every release has the signed APK and its SHA-256 checksum, so a download can be checked before it is installed. |
+Use a Fire TV, Android TV or Google TV running Android 5.1 or later with H.264 playback at 1080p and OpenGL ES 2.0. To sideload the APK, enable debugging and connect [adb](https://developer.android.com/tools/adb) to the TV.
 
 ## Installation
 
-1. Download `aquarium-live.apk` and `aquarium-live.apk.sha256` from the [latest release](https://github.com/jeremykenedy/aquarium-live/releases/latest), or with the GitHub CLI:
+Download the signed APK and checksum from the [latest release](https://github.com/jeremykenedy/aquarium-live/releases/latest). With one TV connected, run
 
-    ```bash
-    gh release download --repo jeremykenedy/aquarium-live --pattern 'aquarium-live.apk*'
-    ```
-
-2. Check the APK. It should print `aquarium-live.apk: OK`:
-
-    ```bash
-    shasum -a 256 -c aquarium-live.apk.sha256
-    ```
-
-3. Connect to the TV over the network, using your TV's IP address:
-
-    ```bash
-    adb connect <tv-ip>:5555
-    ```
-
-4. Install the APK:
-
-    ```bash
-    adb install aquarium-live.apk
-    ```
-
-5. Open **Aquarium Live** from the apps on the TV to choose your settings and preview them.
-
-The full walkthrough is in [Installation](docs/INSTALLATION.md).
-
-## Setting it as the screensaver
-
-First note the screensaver the TV uses now, so you can put it back later:
-
-```bash
-adb shell settings get secure screensaver_components
+```sh
+shasum -a 256 -c aquarium-live.apk.sha256
+adb install -r aquarium-live.apk
 ```
 
-Then set Aquarium Live as the screensaver. This works the same way on Fire TV, Android TV and Google TV:
+Open **Aquarium Live > Preview**. Press a remote button to return. **Filmed reef** starts on, including after an upgrade. [Set Aquarium Live as the idle screensaver](docs/INSTALLATION.md#4-set-it-as-the-screensaver) when ready.
 
-```bash
-adb shell settings put secure screensaver_components com.jeremykenedy.aquariumlive/.AquariumDream
-```
+## Platform support
 
-To see it right away instead of waiting for the TV to go idle (this worked on the Fire TV and on Android 5.1; on the Google TV 14 emulator the screensaver started once the TV had been idle instead):
-
-```bash
-adb shell am start -n com.android.systemui/.Somnambulator
-```
-
-Press any button on the remote to wake the TV.
-
-## Upgrading
-
-1. Download the new release and check its checksum, as in [Installation](#installation).
-2. Install it over the old one:
-
-    ```bash
-    adb install -r aquarium-live.apk
-    ```
-
-Your settings are kept, and settings added in the new version start at their defaults. The first start of the simulated tank after an upgrade repaints the art, so it takes a few seconds longer. Releases are always signed with the same key; an APK you build and sign yourself cannot upgrade a released install (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`) until the released one is uninstalled. What changed in each version is in the [changelog](CHANGELOG.md).
-
-## Configuration
-
-Open **Aquarium Live** from the apps on the TV, or run `adb shell am start -n com.jeremykenedy.aquariumlive/.SettingsActivity`. Every setting applies the next time the screensaver starts, and **Preview** shows it at once.
-
-| Group | Settings |
-|-------|----------|
-| Both modes | Preview, Filmed reef, Brightness, Show the time, Reset to defaults |
-| Film | Start with |
-| Simulation | Surprise me |
-| Scene | Scene, Style, Day or night, Plants and coral, Sunlight shimmer, Bubbles, Floating specks |
-| Fish | Fish, Schools, Kinds in a school, Swimming speed |
-| Sea life | Which sea life, How much sea life |
-| Simulation display | Resolution, Frame rate |
-
-In the simulation, every scene, look and content setting has a **Random** choice, picked again each time the screensaver starts, and **Surprise me** randomizes all of them at once. Brightness, resolution, frame rate and the clock are never randomized.
-
-Every choice, default and number, with recipes, is in [Configuration](docs/CONFIGURATION.md).
-
-## Uninstalling
-
-Put the screensaver you noted during setup back first, then remove the app:
-
-```bash
-adb shell settings put secure screensaver_components <the value you noted>
-adb uninstall com.jeremykenedy.aquariumlive
-```
-
-The stock values on the devices this was tested on:
-
-| Device | Stock screensaver |
-|--------|-------------------|
-| Fire TV | `com.amazon.ftv.screensaver/.app.services.ScreensaverService` |
-| Google TV 14 emulator | `com.google.android.apps.tv.dreamx/.service.Backdrop` |
-| Android TV 12 emulator | `com.google.android.backdrop/.Backdrop` |
-
-## Privacy
-
-Aquarium Live requests no Android permissions at all, not even internet access, so it cannot send or receive anything. It has no ads, no analytics, no crash reporting and no third-party libraries. A network security policy refuses cleartext traffic and user-installed certificates in any case. Settings stay on the TV and are not backed up.
-
-You can check the permissions yourself on any build:
-
-```bash
-aapt dump permissions aquarium-live.apk
-```
-
-The output lists the package name and no `uses-permission` lines. CI fails the build if a permission ever appears.
-
-## Troubleshooting
-
-- **The screensaver never starts:** check `adb shell settings get secure screensaver_components` prints `com.jeremykenedy.aquariumlive/.AquariumDream`, and that `adb shell settings get global stay_on_while_plugged_in` is `0`; when it is not, the TV never goes idle.
-- **The simulation takes a few seconds to appear the first time:** the art is painted on the TV and then saved, so later starts are quicker.
-- **A setting is greyed out:** Surprise me is on and is choosing it.
-- **It does not look 4K:** see [Resolution](docs/ARCHITECTURE.md#resolution).
-
-More in [Troubleshooting](docs/TROUBLESHOOTING.md).
-
-## How it works
-
-The film uses Android's media player to decode the local H.264 video. Preview and idle playback share the same player code. Leaving the aquarium releases the decoder.
-
-The simulated tank works differently.
-
-- **Drawn in real time.** Each fish, coral, plant and creature is painted by the app when it starts, from shapes described in code, then animated on the GPU with OpenGL ES. Fish bend their tails as they swim, whales and dolphins kick their flukes, manta rays flap, turtles row with their flippers, octopuses curl their arms and jellyfish pulse.
-- **Behaviour.** Fish wander, rest and turn around, schools hold together and move as one, small fish keep clear of sharks and dolphins, crabs scuttle, octopuses crawl and sometimes swim, seahorses hover near plants, and whales pass through from time to time.
-- **Fast start.** The painted art is saved on the TV after the first run, so later starts load it instead of painting it again. The water appears at once and each creature fades in as its art is ready.
-- **Resolution.** On the Fire TV Edition TV this was built on (model AFTDEC012E), apps draw on a 1920x1080 graphics layer that the TV scales up to its 4K panel; only video playback reaches the panel at full 4K. Automatic resolution draws at the size the TV actually shows, which keeps motion smooth.
-- **Frame rate.** Automatic starts at 60 frames per second and settles on a steady 30 if the TV cannot keep up, because a steady 30 looks smoother than a rate that keeps changing.
-
-The details, file by file, are in [Architecture](docs/ARCHITECTURE.md).
-
-## File tree
-
-```text
-aquarium-live/
-├── AndroidManifest.xml            # The app, its screensaver and its settings screen; no permissions
-├── build.sh                       # Builds and signs the APK with the SDK build tools (no Gradle)
-├── test.sh                        # Runs the plain-JVM tests
-├── coverage.sh                    # Runs the tests under JaCoCo
-├── src/com/jeremykenedy/aquariumlive/
-│   ├── AquariumDream.java         # The screensaver Android starts when the TV is idle
-│   ├── SettingsActivity.java      # The settings screen and launcher entry
-│   ├── PreviewActivity.java       # Full-screen preview from the settings screen
-│   ├── AquariumView.java          # Hosts the renderer and the clock
-│   ├── ReefView.java             # Plays the local reef film
-│   ├── AquariumRenderer.java      # Draws every frame with OpenGL ES
-│   ├── Gl.java                    # Shader, mesh and texture helpers
-│   ├── FishArt.java               # Paints the fish
-│   ├── CreatureArt.java           # Paints sharks, whales, rays, turtles, octopuses, jellyfish and more
-│   ├── PlantArt.java              # Paints plants, corals, kelp, rocks and wood
-│   ├── ArtStyle.java              # Gives painted art the chosen look
-│   ├── Textures.java              # Sand, bubbles and light patterns
-│   ├── Config.java                # Reads the settings, including Random and Surprise me
-│   ├── Species.java               # Every fish and creature and where it lives
-│   ├── Sim.java                   # Movement, schools, sea life, bubbles and plant layout
-│   ├── FramePacer.java            # Automatic 60 or 30 frames a second
-│   ├── ArtCache.java              # Clears saved art from older installs
-│   └── Tone.java                  # Colour maths for the stylised looks
-├── test/com/jeremykenedy/aquariumlive/
-│   └── SimTest.java               # The plain-JVM tests
-├── res/
-│   ├── xml/settings.xml           # The settings screen
-│   ├── xml/dream.xml              # Links the screensaver to its settings screen
-│   ├── xml/network_security_config.xml
-│   ├── values/                    # Strings and the choices for each setting
-│   └── drawable/                  # App icon and TV banner (vector)
-├── scripts/                       # Style, documentation and security checks used by CI
-├── docs/                          # The guides listed under Documentation, and the screenshots
-├── art/                           # README banners
-└── .github/                       # Workflows, issue templates, Dependabot and funding
-```
-
-## Building from source
-
-```bash
-./build.sh
-```
-
-This builds and signs `build/aquarium-live.apk` with only the JDK and the Android SDK build tools. There is no Gradle. The first build creates a signing key in `~/.android/aquarium-live.jks`; keep it backed up, because the TV only accepts upgrades signed with the same key. `DEBUG=1 ./build.sh` makes a debuggable build for testing on a device. See [Building](docs/BUILDING.md) for the requirements and each step, and [Releasing](docs/RELEASING.md) for publishing a release.
-
-## Testing
-
-```bash
-./test.sh
-```
-
-Runs the plain-JVM tests for the settings, the simulation and the shading maths: every setting's parsing and defaults, Random and Surprise me, fish counts and schools for every scene, mixed schools, sea-life toggles, everything staying inside the tank over 20 simulated minutes, whales coming and going, the frame-rate switch and the art cache. Every class that can run on a plain JVM has 100% line and branch coverage (`./coverage.sh`). The painting, the renderer and the Android components need a device, so they are checked on devices; see [Testing](docs/TESTING.md).
-
-## Continuous integration
-
-Every push to `main` and every pull request runs the tests on Java 17 and 21, an APK build that checks permissions, code style, documentation checks, and independent manifest and secret checks. Third-party analysis services are deferred. See [CI](docs/CI.md).
+| Platform | Filmed reef verification |
+| --- | --- |
+| Fire OS 7 and 8 | Preview and looping on physical TVs |
+| Google TV 14 | Settings, preview and automatic idle activation on an emulator |
+| Other Android TV devices | The new video mode has yet to be verified on those devices |
 
 ## Documentation
 
@@ -348,13 +91,10 @@ Every push to `main` and every pull request runs the tests on Java 17 and 21, an
 | [Testing](docs/TESTING.md) | The automated tests, coverage and device testing |
 | [Releasing](docs/RELEASING.md) | Publishing a release with its checksum |
 | [CI](docs/CI.md) | The GitHub Actions workflows, their secrets, and the code-quality services |
-
-## Changelog
-
-What changed in each version is in [CHANGELOG.md](CHANGELOG.md), and each [release](https://github.com/jeremykenedy/aquarium-live/releases) has the same notes with the APK and its checksum.
+| [Footage](docs/FOOTAGE.md) | Sources, edits and CC BY-SA 4.0 terms for the reef film and stills |
+| [Integrations](docs/INSTALLATION.md#integrations) | Android screensaver, TV launcher and release downloads |
+| [Changelog](CHANGELOG.md) | Changes by version |
 
 ## License
 
-Reef footage and stills by Horcrux92 and Kora27 are available under [CC BY-SA 4.0](docs/FOOTAGE.md).
-
-Copyright (c) 2026 Jeremy Kenedy. Aquarium Live is open-sourced software licensed under the [MIT license](LICENSE).
+This package is open-sourced software licensed under the [MIT license](LICENSE).
