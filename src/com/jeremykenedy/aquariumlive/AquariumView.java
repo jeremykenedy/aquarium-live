@@ -17,6 +17,7 @@ import java.util.Random;
 /** The live tank plus the optional drifting clock. Shared by the screensaver and the preview. */
 final class AquariumView extends FrameLayout {
 
+    private final ReefView reef;
     private final GLSurfaceView gl;
     private final AquariumRenderer renderer;
     private final TextClock clock;
@@ -49,21 +50,35 @@ final class AquariumView extends FrameLayout {
         super(context);
         setBackgroundColor(0xFF000000);
         Config cfg = load(context);
-        gl = new GLSurfaceView(context);
-        android.app.ActivityManager am = (android.app.ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
-        boolean gles3 = am.getDeviceConfigurationInfo().reqGlEsVersion >= 0x30000;
-        gl.setEGLContextClientVersion(gles3 ? 3 : 2);
-        gl.setEGLConfigChooser(8, 8, 8, 0, 0, 0);
-        gl.setPreserveEGLContextOnPause(true);
-        renderer = new AquariumRenderer(cfg, gles3, artCache(context), "v" + installStamp(context) + "-");
-        gl.setRenderer(renderer);
-        gl.setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
-        int[] screen = screenSize(context);
-        int[] size = cfg.renderSize(screen[0], screen[1]);
-        if (size != null) {
-            gl.getHolder().setFixedSize(size[0], size[1]);
+        if (cfg.filmed) {
+            gl = null;
+            renderer = null;
+            reef = new ReefView(context, cfg.openingMs);
+            addView(reef, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+            if (cfg.brightness < 1f) {
+                android.view.View shade = new android.view.View(context);
+                shade.setBackgroundColor(0xFF000000);
+                shade.setAlpha(1f - cfg.brightness);
+                addView(shade, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+            }
+        } else {
+            reef = null;
+            gl = new GLSurfaceView(context);
+            android.app.ActivityManager am = (android.app.ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+            boolean gles3 = am.getDeviceConfigurationInfo().reqGlEsVersion >= 0x30000;
+            gl.setEGLContextClientVersion(gles3 ? 3 : 2);
+            gl.setEGLConfigChooser(8, 8, 8, 0, 0, 0);
+            gl.setPreserveEGLContextOnPause(true);
+            renderer = new AquariumRenderer(cfg, gles3, artCache(context), "v" + installStamp(context) + "-");
+            gl.setRenderer(renderer);
+            gl.setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
+            int[] screen = screenSize(context);
+            int[] size = cfg.renderSize(screen[0], screen[1]);
+            if (size != null) {
+                gl.getHolder().setFixedSize(size[0], size[1]);
+            }
+            addView(gl, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
         }
-        addView(gl, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         if (cfg.clock) {
             clock = new TextClock(context);
@@ -132,23 +147,35 @@ final class AquariumView extends FrameLayout {
     }
 
     void resume() {
-        gl.onResume();
+        if (running) return;
         running = true;
-        android.view.Choreographer.getInstance().postFrameCallback(vsync);
+        if (reef != null) {
+            reef.resume();
+        } else {
+            gl.onResume();
+            android.view.Choreographer.getInstance().postFrameCallback(vsync);
+        }
         if (clock != null) {
             handler.postDelayed(moveClock, 1_000);
         }
     }
 
     void pause() {
+        if (!running) return;
         running = false;
-        android.view.Choreographer.getInstance().removeFrameCallback(vsync);
         handler.removeCallbacks(moveClock);
-        gl.onPause();
+        if (clock != null) clock.animate().cancel();
+        if (reef != null) {
+            reef.pause();
+        } else {
+            android.view.Choreographer.getInstance().removeFrameCallback(vsync);
+            gl.onPause();
+        }
     }
 
     /** Stops the background art painters; call when the view goes away for good. */
     void release() {
-        renderer.release();
+        pause();
+        if (renderer != null) renderer.release();
     }
 }

@@ -6,7 +6,7 @@
     </picture>
 </p>
 
-<p align="center">A living aquarium screensaver for Fire TV, Android TV and Google TV. Every fish, plant and coral is drawn by the app in real time: no video, no downloads, no ads, and no tracking or analytics of any kind.</p>
+<p align="center">A silent, offline aquarium for Fire TV, Android TV and Google TV. Watch real reef fish in full HD, with an optional moving clock.</p>
 
 <p align="center">
     <a href="https://github.com/jeremykenedy/aquarium-live/releases/latest"><img src="https://img.shields.io/github/v/release/jeremykenedy/aquarium-live?label=Release" alt="Latest release"></a>
@@ -54,68 +54,32 @@
 
 ## Features
 
-- **Four scenes:** open ocean, coral reef, kelp forest and a planted fish tank, each with its own fish, plants and sea life.
-- **Six looks:** realistic, animated, cartoon, a glossy 3D movie look, a hand-painted classic look and a retro desktop screensaver look.
-- **Sea life:** sharks, whales, dolphins, manta rays, sea turtles, octopuses, jellyfish, seahorses, crabs and starfish, each group on or off, in four amounts.
-- **Fish and schools:** from a few fish to a ton, plus schools that hold together and scatter around sharks and dolphins, either one kind per school or different kinds mixed together.
-- **Day and night:** day, evening and night lighting, or lighting that follows the clock, with a brightness setting on top.
-- **Sunlight:** shafts of light from the surface and rippling light on the sand, soft, bright or off.
-- **Random and Surprise me:** a Random choice for every scene, look and content setting, or Surprise me to pick them all each time it starts.
-- **Clock:** an optional clock that fades to a new spot every 45 seconds so it never burns in.
-- **Private:** no permissions, no network access, no ads, no analytics and no third-party code.
-- **Any Android TV:** the same APK runs on Fire TV, Android TV and Google TV, Android 5.1 and newer.
+- Watch four underwater scenes in a continuous 61-second loop at 1080p and 24 frames per second.
+- Start with clownfish, bannerfish, a porcupinefish or a yellowbar angelfish. Choose **Random** for a different starting point each time.
+- Dim the picture or add a clock that changes position. The clock is off by default.
+- Play the entire film offline. The app needs no permissions and has no ads or tracking.
 
 ## What it does
 
-Aquarium Live is an Android screensaver. When the TV goes idle, Android starts it and it fills the screen with a living aquarium until you press a button on the remote. Nothing is a video: every fish, plant, coral and creature is painted by the app on the TV and animated in real time, so no two minutes look the same. The settings screen, opened from the apps on the TV, chooses what is in the water and how it looks, and **Preview** shows the result at once.
+When the TV goes idle, Android starts the aquarium. Press a remote button to wake the TV. Open **Aquarium Live** and select **Preview** to try your settings without changing the TV's active screensaver.
+
+**Filmed reef** is on by default, including after an upgrade. Turn it off to use the original simulated tank with its saved settings.
 
 ## Screenshots
 
-The scenes, looks and lighting were captured on a Fire TV. The settings screens and the mixed schools and clock were captured on the Google TV 14 emulator. Select any screenshot to open it full size.
+<table>
+  <tr>
+    <td><a href="art/screenshots/reef-clownfish-1920.png"><img src="art/screenshots/reef-clownfish-1920.png" alt="Clownfish swimming among coral on Fire TV"></a><br>Clownfish on Fire TV</td>
+    <td><a href="art/screenshots/reef-porcupinefish-1920.png"><img src="art/screenshots/reef-porcupinefish-1920.png" alt="Porcupinefish above the reef with a clock"></a><br>Optional clock</td>
+    <td><a href="art/screenshots/reef-settings-1920.png"><img src="art/screenshots/reef-settings-1920.png" alt="Filmed reef controls on Google TV"></a><br>Playback settings</td>
+  </tr>
+</table>
 
-### Scenes
-
-<p align="center">
-    <a href="docs/screenshots/coral-reef-realistic.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/coral-reef-realistic-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/coral-reef-realistic-tablet.jpg 2x"><img src="docs/screenshots/coral-reef-realistic.jpg" alt="Coral reef" title="Coral reef"></picture></a>
-    <a href="docs/screenshots/open-ocean.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/open-ocean-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/open-ocean-tablet.jpg 2x"><img src="docs/screenshots/open-ocean.jpg" alt="Open ocean" title="Open ocean"></picture></a>
-    <a href="docs/screenshots/kelp-forest.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/kelp-forest-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/kelp-forest-tablet.jpg 2x"><img src="docs/screenshots/kelp-forest.jpg" alt="Kelp forest" title="Kelp forest"></picture></a>
-    <a href="docs/screenshots/fish-tank.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/fish-tank-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/fish-tank-tablet.jpg 2x"><img src="docs/screenshots/fish-tank.jpg" alt="Fish tank" title="Fish tank"></picture></a>
-</p>
-
-### Looks
-
-<p align="center">
-    <a href="docs/screenshots/coral-reef-realistic.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/coral-reef-realistic-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/coral-reef-realistic-tablet.jpg 2x"><img src="docs/screenshots/coral-reef-realistic.jpg" alt="Realistic look" title="Realistic look"></picture></a>
-    <a href="docs/screenshots/look-animated.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/look-animated-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/look-animated-tablet.jpg 2x"><img src="docs/screenshots/look-animated.jpg" alt="Animated look" title="Animated look"></picture></a>
-    <a href="docs/screenshots/look-cartoon.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/look-cartoon-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/look-cartoon-tablet.jpg 2x"><img src="docs/screenshots/look-cartoon.jpg" alt="Cartoon look" title="Cartoon look"></picture></a>
-    <a href="docs/screenshots/look-3d-movie.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/look-3d-movie-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/look-3d-movie-tablet.jpg 2x"><img src="docs/screenshots/look-3d-movie.jpg" alt="3D movie look" title="3D movie look"></picture></a>
-    <a href="docs/screenshots/look-hand-painted.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/look-hand-painted-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/look-hand-painted-tablet.jpg 2x"><img src="docs/screenshots/look-hand-painted.jpg" alt="Hand-painted classic look" title="Hand-painted classic look"></picture></a>
-    <a href="docs/screenshots/look-retro.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/look-retro-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/look-retro-tablet.jpg 2x"><img src="docs/screenshots/look-retro.jpg" alt="Retro screensaver look" title="Retro screensaver look"></picture></a>
-</p>
-
-### Lighting, schools and the clock
-
-<p align="center">
-    <a href="docs/screenshots/evening.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/evening-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/evening-tablet.jpg 2x"><img src="docs/screenshots/evening.jpg" alt="Kelp forest in the evening" title="Kelp forest in the evening"></picture></a>
-    <a href="docs/screenshots/night.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/night-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/night-tablet.jpg 2x"><img src="docs/screenshots/night.jpg" alt="Coral reef at night" title="Coral reef at night"></picture></a>
-    <a href="docs/screenshots/mixed-schools.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/mixed-schools-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/mixed-schools-tablet.jpg 2x"><img src="docs/screenshots/mixed-schools.jpg" alt="Mixed kinds of fish swimming together in schools" title="Mixed kinds of fish swimming together in schools"></picture></a>
-    <a href="docs/screenshots/clock.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/clock-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/clock-tablet.jpg 2x"><img src="docs/screenshots/clock.jpg" alt="Kelp forest with the clock shown" title="Kelp forest with the clock shown"></picture></a>
-</p>
-
-### Settings
-
-<p align="center">
-    <a href="docs/screenshots/settings-top.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/settings-top-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/settings-top-tablet.jpg 2x"><img src="docs/screenshots/settings-top.jpg" alt="Settings: Preview, Surprise me and the scene" title="Settings: Preview, Surprise me and the scene"></picture></a>
-    <a href="docs/screenshots/settings-scene.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/settings-scene-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/settings-scene-tablet.jpg 2x"><img src="docs/screenshots/settings-scene.jpg" alt="Settings: style, lighting, plants, shimmer, bubbles and specks" title="Settings: style, lighting, plants, shimmer, bubbles and specks"></picture></a>
-    <a href="docs/screenshots/settings-fish.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/settings-fish-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/settings-fish-tablet.jpg 2x"><img src="docs/screenshots/settings-fish.jpg" alt="Settings: fish, schools, kinds in a school and swimming speed" title="Settings: fish, schools, kinds in a school and swimming speed"></picture></a>
-    <a href="docs/screenshots/settings-display.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/settings-display-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/settings-display-tablet.jpg 2x"><img src="docs/screenshots/settings-display.jpg" alt="Settings: sea life, brightness, resolution, frame rate and the clock" title="Settings: sea life, brightness, resolution, frame rate and the clock"></picture></a>
-    <a href="docs/screenshots/choice-scene.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/choice-scene-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/choice-scene-tablet.jpg 2x"><img src="docs/screenshots/choice-scene.jpg" alt="Choosing a scene, with Random" title="Choosing a scene, with Random"></picture></a>
-    <a href="docs/screenshots/choice-style.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/choice-style-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/choice-style-tablet.jpg 2x"><img src="docs/screenshots/choice-style.jpg" alt="Choosing a look, with Random" title="Choosing a look, with Random"></picture></a>
-    <a href="docs/screenshots/choice-sea-life.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/choice-sea-life-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/choice-sea-life-tablet.jpg 2x"><img src="docs/screenshots/choice-sea-life.jpg" alt="Choosing which sea life can appear" title="Choosing which sea life can appear"></picture></a>
-    <a href="docs/screenshots/surprise-me.jpg"><picture><source media="(min-width: 1280px)" srcset="docs/screenshots/grid/surprise-me-desktop.jpg 2x"><source media="(min-width: 600px)" srcset="docs/screenshots/grid/surprise-me-tablet.jpg 2x"><img src="docs/screenshots/surprise-me.jpg" alt="Surprise me on, with the settings it chooses greyed out" title="Surprise me on, with the settings it chooses greyed out"></picture></a>
-</p>
+[Watch the full loop](res/raw/reef.mp4) or see the [footage credits](docs/FOOTAGE.md). The clock and settings captures are from the Google TV emulator.
 
 ## Scenes
+
+The following scenes, looks and lighting options apply when **Filmed reef** is off.
 
 | Scene | Fish | Sea life |
 |-------|------|----------|
@@ -143,7 +107,7 @@ Whales don't stay: one swims through every so often, far in the background, then
 
 ## Platform support
 
-One APK for every platform. It uses only the Android framework, so it needs nothing from Amazon or Google.
+The filmed reef has been checked on Fire OS 7 and 8 TVs and a Google TV 14 emulator. The table below covers the original simulation. One APK supports both modes. It uses only the Android framework, so it needs nothing from Amazon or Google.
 
 | Platform | Supported | Tested on | Checked |
 |----------|-----------|-----------|---------|
@@ -158,7 +122,7 @@ Physical Android TV and Google TV devices have not been tested yet.
 
 **On the TV**
 
-- Fire TV, Android TV or Google TV running Android 5.1 (API 22) or newer, with OpenGL ES 2.0.
+- Fire TV, Android TV or Google TV running Android 5.1 (API 22) or newer, with H.264 playback at 1080p for the film and OpenGL ES 2.0 for the simulation.
 - ADB debugging turned on in the developer options. For a Fire TV, the steps with screenshots are in [Putting your Fire TV in developer mode](https://github.com/jeremykenedy/amazon-fire-tv-fixes#putting-your-fire-tv-in-developer-mode).
 
 **On your computer**
@@ -239,7 +203,7 @@ Press any button on the remote to wake the TV.
     adb install -r aquarium-live.apk
     ```
 
-Your settings are kept, and settings added in the new version start at their defaults. The first start after an upgrade repaints the art, so it takes a few seconds longer. Releases are always signed with the same key; an APK you build and sign yourself cannot upgrade a released install (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`) until the released one is uninstalled. What changed in each version is in the [changelog](CHANGELOG.md).
+Your settings are kept, and settings added in the new version start at their defaults. The first start of the simulated tank after an upgrade repaints the art, so it takes a few seconds longer. Releases are always signed with the same key; an APK you build and sign yourself cannot upgrade a released install (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`) until the released one is uninstalled. What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## Configuration
 
@@ -247,13 +211,15 @@ Open **Aquarium Live** from the apps on the TV, or run `adb shell am start -n co
 
 | Group | Settings |
 |-------|----------|
-| Top | Preview, Surprise me |
+| Both modes | Preview, Filmed reef, Brightness, Show the time, Reset to defaults |
+| Film | Start with |
+| Simulation | Surprise me |
 | Scene | Scene, Style, Day or night, Plants and coral, Sunlight shimmer, Bubbles, Floating specks |
 | Fish | Fish, Schools, Kinds in a school, Swimming speed |
 | Sea life | Which sea life, How much sea life |
-| Display | Brightness, Resolution, Frame rate, Show the time |
+| Simulation display | Resolution, Frame rate |
 
-Every scene, look and content setting has a **Random** choice, picked again each time the screensaver starts, and **Surprise me** randomizes all of them at once. Brightness, resolution, frame rate and the clock are never randomized.
+In the simulation, every scene, look and content setting has a **Random** choice, picked again each time the screensaver starts, and **Surprise me** randomizes all of them at once. Brightness, resolution, frame rate and the clock are never randomized.
 
 Every choice, default and number, with recipes, is in [Configuration](docs/CONFIGURATION.md).
 
@@ -289,13 +255,17 @@ The output lists the package name and no `uses-permission` lines. CI fails the b
 ## Troubleshooting
 
 - **The screensaver never starts:** check `adb shell settings get secure screensaver_components` prints `com.jeremykenedy.aquariumlive/.AquariumDream`, and that `adb shell settings get global stay_on_while_plugged_in` is `0`; when it is not, the TV never goes idle.
-- **It takes a few seconds to appear the first time:** the art is painted on the TV and then saved, so later starts are quicker.
+- **The simulation takes a few seconds to appear the first time:** the art is painted on the TV and then saved, so later starts are quicker.
 - **A setting is greyed out:** Surprise me is on and is choosing it.
 - **It does not look 4K:** see [Resolution](docs/ARCHITECTURE.md#resolution).
 
 More in [Troubleshooting](docs/TROUBLESHOOTING.md).
 
 ## How it works
+
+The film uses Android's media player to decode the local H.264 video. Preview and idle playback share the same player code. Leaving the aquarium releases the decoder.
+
+The simulated tank works differently.
 
 - **Drawn in real time.** Each fish, coral, plant and creature is painted by the app when it starts, from shapes described in code, then animated on the GPU with OpenGL ES. Fish bend their tails as they swim, whales and dolphins kick their flukes, manta rays flap, turtles row with their flippers, octopuses curl their arms and jellyfish pulse.
 - **Behaviour.** Fish wander, rest and turn around, schools hold together and move as one, small fish keep clear of sharks and dolphins, crabs scuttle, octopuses crawl and sometimes swim, seahorses hover near plants, and whales pass through from time to time.
@@ -318,6 +288,7 @@ aquarium-live/
 │   ├── SettingsActivity.java      # The settings screen and launcher entry
 │   ├── PreviewActivity.java       # Full-screen preview from the settings screen
 │   ├── AquariumView.java          # Hosts the renderer and the clock
+│   ├── ReefView.java             # Plays the local reef film
 │   ├── AquariumRenderer.java      # Draws every frame with OpenGL ES
 │   ├── Gl.java                    # Shader, mesh and texture helpers
 │   ├── FishArt.java               # Paints the fish
@@ -383,5 +354,7 @@ Every push to `main` and every pull request runs the tests on Java 17 and 21, an
 What changed in each version is in [CHANGELOG.md](CHANGELOG.md), and each [release](https://github.com/jeremykenedy/aquarium-live/releases) has the same notes with the APK and its checksum.
 
 ## License
+
+Reef footage and stills by Horcrux92 and Kora27 are available under [CC BY-SA 4.0](docs/FOOTAGE.md).
 
 Copyright (c) 2026 Jeremy Kenedy. Aquarium Live is open-sourced software licensed under the [MIT license](LICENSE).

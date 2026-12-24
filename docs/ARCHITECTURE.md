@@ -1,6 +1,6 @@
 # Architecture
 
-Aquarium Live is a single Android app with no third-party libraries. Everything on screen is drawn by the app: the APK holds no videos, bitmap images or other media (the icon and TV banner are vector drawings), and nothing is downloaded.
+Aquarium Live uses the Android framework without third-party libraries. The default view plays [a local reef film](FOOTAGE.md). The optional simulation draws its own art.
 
 - [Components](#components)
 - [Source files](#source-files)
@@ -21,6 +21,8 @@ Aquarium Live is a single Android app with no third-party libraries. Everything 
 | Preview | `PreviewActivity` | Full-screen preview from the settings screen. Any button closes it. |
 
 The screensaver and the preview share one view, `AquariumView`, so what you see in the preview is what the screensaver draws.
+
+`ReefView` opens the uncompressed MP4 resource on a TextureView surface, seeks to the selected keyframe and loops while visible. Pausing or losing the surface releases the player. A failed decoder closes the dream or shows a message and exits preview. The simulation uses the separate renderer described below.
 
 ## Source files
 
@@ -108,4 +110,4 @@ So **Automatic** draws at the size the TV gives the app's window. The fixed choi
 - No third-party code: the APK is built from this repository's source and the Android framework only.
 - Settings and the art cache stay on the TV, and backup is turned off (`android:allowBackup="false"`).
 - A network security policy (`res/xml/network_security_config.xml`) refuses cleartext traffic and trusts only the system's certificates, so even if network code were ever added it could not talk to a server in the clear or through a user-installed certificate.
-- Only the launcher entry (`SettingsActivity`) is exported, because the TV's launcher is another app. It reads nothing from the intent that opens it. The screensaver service is not exported and is protected by `BIND_DREAM_SERVICE`, so only Android's system can start it. This was checked on the Fire TV, the Google TV 14 and Android TV 12 emulators and Android 5.1.
+- Settings and preview accept launches from other apps. Both ignore all intent data. The screensaver service is not exported and is protected by `BIND_DREAM_SERVICE`, so only Android's system can start it. This was checked on the Fire TV, the Google TV 14 and Android TV 12 emulators and Android 5.1.

@@ -24,8 +24,14 @@ grep -q 'android:usesCleartextTraffic="false"' "$MANIFEST" || fail "$MANIFEST mu
 grep -q 'cleartextTrafficPermitted="false"' res/xml/network_security_config.xml \
   || fail "network_security_config.xml must refuse cleartext traffic"
 grep -q 'certificates src="user"' res/xml/network_security_config.xml && fail "user-installed certificates must not be trusted"
-exported="$(grep -c 'android:exported="true"' "$MANIFEST")"
-[[ "$exported" == 1 ]] || fail "$MANIFEST: only the launcher entry may be exported (found $exported)"
+python3 - <<'PYTHON' || fail "only settings and preview may be exported"
+import xml.etree.ElementTree as ET
+app = ET.parse("AndroidManifest.xml").find("application")
+android = "{http://schemas.android.com/apk/res/android}"
+exported = [(el.tag, el.get(android + "name")) for el in app if el.get(android + "exported") == "true"]
+if sorted(exported) != [("activity", ".PreviewActivity"), ("activity", ".SettingsActivity")]:
+    raise SystemExit(1)
+PYTHON
 grep -rqE 'getIntent\(|getExtras\(|onNewIntent' src && fail "the app must not read intent input"
 grep -rqE 'java\.net\.|HttpURLConnection|okhttp|WebView' src && fail "network code found in src"
 
@@ -53,4 +59,4 @@ tar -xzf "$TOOLS/$archive" -C "$TOOLS" gitleaks
 if [[ "$failed" != 0 ]]; then
   exit 1
 fi
-echo "Security checks passed: manifest, network policy, one exported component, no intent input, no network code, no secrets in files or history"
+echo "Security checks passed: manifest, network policy, settings and preview exports, no intent input, no network code, no secrets in files or history"

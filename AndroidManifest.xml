@@ -28,7 +28,7 @@
 
         <activity
             android:name=".PreviewActivity"
-            android:exported="false"
+            android:exported="true"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
 
         <service

@@ -21,7 +21,7 @@ javac --release 8 -Xlint:all,-options -Werror -d "$OUT" \
   || fail "Java warnings in the plain-Java classes or tests"
 
 files=()
-while IFS= read -r file; do files+=("$file"); done < <(git ls-files --cached --others --exclude-standard | grep -vE '\.(jpg|png)$' | sort)
+while IFS= read -r file; do files+=("$file"); done < <(git ls-files --cached --others --exclude-standard | grep -vE '\.(jpg|png|mp4)$' | sort)
 
 for file in "${files[@]}"; do
   [[ -f "$file" ]] || continue

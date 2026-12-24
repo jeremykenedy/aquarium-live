@@ -11,6 +11,7 @@ public final class SimTest {
 
     public static void main(String[] args) {
         configDefaults();
+        filmOptions();
         configParsesStoredValues();
         configRejectsBadValues();
         tintFollowsTheClock();
@@ -341,6 +342,27 @@ public final class SimTest {
         return items;
     }
 
+    static void filmOptions() {
+        Map<String, Object> preferences = new HashMap<>();
+        check("the reef plays on first run", Config.fromMap(preferences).filmed);
+        preferences.put(Config.SURPRISE, true);
+        preferences.put(Config.CLOCK, true);
+        preferences.put(Config.BRIGHTNESS, "60");
+        for (int start : new int[]{0, 8500, 27000, 36500}) {
+            preferences.put(Config.OPENING, Integer.toString(start));
+            Config config = Config.fromMap(preferences);
+            check("film start survives surprise mode", config.openingMs == start);
+            check("film display preferences", config.clock && config.brightness == 0.6f);
+        }
+        preferences.put(Config.OPENING, "12345");
+        check("invalid start returns to first shot", Config.fromMap(preferences).openingMs == 0);
+        preferences.put(Config.FILMED, false);
+        preferences.put(Config.SURPRISE, false);
+        preferences.put(Config.THEME, "KELP_FOREST");
+        Config tank = Config.fromMap(preferences);
+        check("return to saved tank", !tank.filmed && tank.theme == Config.Theme.KELP_FOREST);
+    }
+
     static void settingsDefaultsAreRealChoices() {
         String res = System.getProperty("res.dir", "res");
         String settings = read(new java.io.File(res, "xml/settings.xml"));
@@ -362,7 +384,7 @@ public final class SimTest {
             }
             lists++;
         }
-        check("every list setting was checked (" + lists + ")", lists == 16);
+        check("every list setting was checked (" + lists + ")", lists == 17);
     }
 
     private static String attr(String attrs, String name) {

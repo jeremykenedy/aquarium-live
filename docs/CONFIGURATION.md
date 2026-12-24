@@ -8,6 +8,14 @@ adb shell am start -n com.jeremykenedy.aquariumlive/.SettingsActivity
 
 Settings apply the next time the screensaver starts. **Preview** at the top of the screen shows them straight away; press any button to come back. **Reset to defaults** at the bottom puts every setting back.
 
+## Filmed reef
+
+**Filmed reef** starts on. **Start with** selects the first shot in the loop. Choose Clownfish (the default), Bannerfish, Porcupinefish, Yellowbar angelfish or Random. All four shots play in sequence. Brightness and Show the time work in both modes.
+
+Turn off **Filmed reef** to return to the simulated tank. The app keeps the simulation settings while the film plays. Reset to defaults clears both modes and returns to clownfish with full brightness and the clock off.
+
+The remaining controls and screenshots describe the simulation.
+
 - [Surprise me and Random](#surprise-me-and-random)
 - [Scene](#scene)
 - [Fish](#fish)

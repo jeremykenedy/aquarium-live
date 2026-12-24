@@ -9,8 +9,8 @@
 #   ~/.android/aquarium-live.pass
 set -euo pipefail
 
-VERSION_CODE=4
-VERSION_NAME=1.0.3
+VERSION_CODE=5
+VERSION_NAME=1.1.0
 MIN_SDK=22
 TARGET_SDK=30
 
@@ -35,7 +35,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/gen"
 
 "$BUILD_TOOLS/aapt2" compile --dir "$HERE/res" -o "$OUT/res.zip"
-"$BUILD_TOOLS/aapt2" link -o "$OUT/unsigned.apk" -I "$ANDROID_JAR" \
+"$BUILD_TOOLS/aapt2" link -0 mp4 -o "$OUT/unsigned.apk" -I "$ANDROID_JAR" \
   --manifest "$HERE/AndroidManifest.xml" --java "$OUT/gen" ${DEBUG:+--debug-mode} \
   --min-sdk-version "$MIN_SDK" --target-sdk-version "$TARGET_SDK" \
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \

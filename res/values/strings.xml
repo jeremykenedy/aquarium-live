@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Aquarium Live</string>
+    <string name="filmed">Filmed reef</string>
+    <string name="film_on">Real underwater footage. Turn off for the simulated tank.</string>
+    <string name="film_off">Simulated tank. Turn on for filmed fish and coral.</string>
+    <string name="opening">Start with</string>
+    <string name="reef_failed">The reef video could not play. Open Aquarium Live to choose another mode.</string>
+    <string name="film_credits">Reef footage</string>
+    <string name="film_credit_names">Horcrux92 and Kora27 on Wikimedia Commons. Edited under CC BY-SA 4.0.</string>
     <string name="preview">Preview</string>
     <string name="preview_summary">See the screensaver with these settings. Press any button to come back.</string>
     <string name="surprise">Surprise me</string>

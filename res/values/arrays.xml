@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="opening_names">
+        <item>Clownfish</item>
+        <item>Bannerfish</item>
+        <item>Porcupinefish</item>
+        <item>Yellowbar angelfish</item>
+        <item>Random</item>
+    </string-array>
+    <string-array name="opening_values">
+        <item>0</item>
+        <item>8500</item>
+        <item>27000</item>
+        <item>36500</item>
+        <item>RANDOM</item>
+    </string-array>
     <string-array name="theme_names">
         <item>Open ocean</item>
         <item>Coral reef</item>

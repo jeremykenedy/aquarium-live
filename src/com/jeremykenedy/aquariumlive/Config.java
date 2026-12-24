@@ -34,6 +34,9 @@ public final class Config {
     public static final String BRIGHTNESS = "brightness";
     public static final String RESOLUTION = "resolution";
     public static final String FPS = "fps";
+    public static final String FILMED = "filmed";
+    public static final String OPENING = "opening";
+    private static final int[] SCENE_STARTS = {0, 8500, 27000, 36500};
     public static final String CLOCK = "clock";
 
     static final int[] FISH_COUNTS = {6, 12, 20, 30, 45};
@@ -72,6 +75,8 @@ public final class Config {
     public int resolution = 0;
     /** 60, 30, or 0 to start at 60 and settle on a steady 30 if the TV cannot keep up. */
     public int fps = 0;
+    public boolean filmed = true;
+    public int openingMs;
     public boolean clock = false;
 
     static final float[] DAY_TINT = {1f, 1f, 1f};
@@ -117,6 +122,9 @@ public final class Config {
         c.brightness = parseChoice(values.get(BRIGHTNESS), BRIGHTNESS_LEVELS, 100) / 100f;
         c.resolution = parseChoice(values.get(RESOLUTION), RESOLUTIONS, c.resolution);
         c.fps = parseChoice(values.get(FPS), FRAME_RATES, c.fps);
+        c.filmed = parseBool(values.get(FILMED), true);
+        c.openingMs = RANDOM.equals(values.get(OPENING)) ? pick(SCENE_STARTS, rng)
+                : parseChoice(values.get(OPENING), SCENE_STARTS, 0);
         c.clock = parseBool(values.get(CLOCK), c.clock);
         return c;
     }

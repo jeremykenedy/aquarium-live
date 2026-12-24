@@ -1,12 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
-### Documentation
-
-- The README follows the new layout: features, what it does, a screenshots section with every screen, platform support, requirements and required packages, integrations, upgrading, a configuration summary that links to the full guide, a file tree, and links to every guide.
-- Screenshots show one per row on phones, two on tablets and three on desktops, and open full size when selected. New screenshots of every settings screen, the choice dialogs, Surprise me, mixed schools and the clock.
-- Issue templates for bug reports, feature requests and TV compatibility reports.
+- Aquarium Live starts with a [filmed reef](docs/FOOTAGE.md) in full HD. The silent loop works offline.
+- Choose the first shot or randomize it, adjust brightness and toggle the moving clock. Turn off Filmed reef to use your saved simulation.
+- Launchers can open Preview directly. The Android screensaver service remains protected.
+- Added issue templates and updated the settings guide and screenshots.
 
 ## 1.0.3
 
